@@ -3,235 +3,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profil Saya</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<title>Natan Meirviano Salean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
+  :root{
+    --bg: #0a0e14;
+    --surface: #11161f;
+    --surface-2: #161d2b;
+    --border: #232b3d;
+    --text: #e6eaf0;
+    --text-dim: #828da0;
+    --accent: #5eead4;
+    --accent-dim: #5eead433;
+    --warm: #f2a65a;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --radius: 10px;
+  }
 
-body{
-    background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
-    min-height:100vh;
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(94,234,212,0.07), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(242,166,90,0.05), transparent 40%),
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: auto, auto, 48px 48px, 48px 48px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, transparent 0%, var(--bg) 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
     display:flex;
-    justify-content:center;
     align-items:center;
-    padding:30px;
-    color:white;
-}
-
-.container{
-    width:100%;
-    max-width:1000px;
-}
-
-.profile-card{
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(20px);
-    border:1px solid rgba(255,255,255,0.1);
-    border-radius:30px;
-    overflow:hidden;
-    box-shadow:0 20px 50px rgba(0,0,0,0.4);
-}
-
-.hero{
-    padding:60px 40px;
-    text-align:center;
-    background:linear-gradient(135deg,#3b82f6,#8b5cf6);
-}
-
-.avatar{
-    width:140px;
-    height:140px;
-    border-radius:50%;
-    border:5px solid rgba(255,255,255,0.3);
-    object-fit:cover;
-    margin-bottom:20px;
-}
-
-.hero h1{
-    font-size:2.5rem;
-    margin-bottom:10px;
-}
-
-.hero p{
-    opacity:.9;
-    max-width:600px;
-    margin:auto;
-}
-
-.content{
-    padding:40px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
-}
-
-.card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    padding:25px;
-    border-radius:20px;
-    transition:.3s;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-    background:rgba(255,255,255,0.08);
-}
-
-.card h3{
-    margin-bottom:15px;
-    color:#60a5fa;
-}
-
-.info-item{
-    margin-bottom:10px;
-}
-
-.socials{
+    justify-content:space-between;
+    margin-bottom: 48px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .topbar .mark{
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .topbar .status{
     display:flex;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-top:15px;
-}
+    align-items:center;
+    gap: 8px;
+  }
+  .dot{
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .dot{ animation: pulse 2.2s ease-in-out infinite; }
+  }
+  @keyframes pulse{
+    0%,100%{ opacity: 1; }
+    50%{ opacity: 0.45; }
+  }
 
-.socials a{
-    text-decoration:none;
-    color:white;
-    background:linear-gradient(135deg,#2563eb,#7c3aed);
-    padding:12px 18px;
-    border-radius:12px;
-    transition:.3s;
-}
-
-.socials a:hover{
-    transform:translateY(-3px);
-}
-
-.skills{
+  /* ---------- terminal hero ---------- */
+  .terminal{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-head{
     display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
+    align-items:center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-head span{
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #3a4255;
+  }
+  .terminal-head .title{
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .terminal-body{
+    padding: 28px 24px 32px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .line{ color: var(--text-dim); margin-bottom: 6px; }
+  .line .prompt{ color: var(--accent); }
+  .line .cmd{ color: var(--text); }
 
-.skill{
-    background:rgba(96,165,250,0.15);
-    border:1px solid rgba(96,165,250,0.3);
-    padding:8px 15px;
-    border-radius:50px;
-}
+  .out{
+    margin: 18px 0 22px;
+    padding-left: 2px;
+  }
+  .out .name{
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .out .role{
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .out .role::before{ content: "> "; color: var(--text-dim); }
+  .out .bio{
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    color: var(--text-dim);
+    max-width: 480px;
+    line-height: 1.6;
+  }
 
-.footer{
-    text-align:center;
-    padding:25px;
-    color:rgba(255,255,255,0.7);
-}
+  .cursor{
+    display:inline-block;
+    width: 8px; height: 16px;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: -2px;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .cursor{ animation: blink 1s steps(1) infinite; }
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
 
-@media(max-width:768px){
-    .hero h1{
-        font-size:2rem;
-    }
+  .meta-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .chip{
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 12px;
+    background: var(--surface-2);
+  }
+  .chip b{ color: var(--text); font-weight: 600; }
 
-    .content{
-        padding:25px;
-    }
-}
+  /* ---------- section heading ---------- */
+  .section{ margin-top: 48px; }
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: var(--mono);
+  }
+  .section-head .tag{
+    color: var(--accent);
+    font-size: 12.5px;
+  }
+  .section-head h2{
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .section-head::after{
+    content:"";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---------- social grid ---------- */
+  .social-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 520px){
+    .social-grid{ grid-template-columns: 1fr; }
+  }
+  .social-card{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  }
+  .social-card:hover{
+    border-color: var(--accent);
+    background: var(--surface-2);
+    transform: translateY(-2px);
+  }
+  .social-icon{
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .social-icon svg{ width: 18px; height: 18px; }
+  .social-text{ overflow: hidden; }
+  .social-text .label{
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .social-text .handle{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .social-arrow{
+    margin-left: auto;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  /* ---------- stack tags ---------- */
+  .stack{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .stack span{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 12px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="container">
-    <div class="profile-card">
+  <div class="topbar">
+    <span class="mark">NMS_</span>
+    <span class="status"><span class="dot"></span> terbuka untuk kolaborasi proyek kreatif</span>
+  </div>
 
-        <div class="hero">
-            <img src="https://via.placeholder.com/150" alt="Foto Profil" class="avatar">
-
-            <h1>Nama Anda</h1>
-
-            <p>
-                Web Developer • UI/UX Enthusiast • Content Creator
-                yang senang membangun produk digital modern dan
-                memberikan pengalaman pengguna terbaik.
-            </p>
+  <div class="terminal">
+    <div class="terminal-head">
+      <span></span><span></span><span></span>
+      <span class="title">natan@portfolio — zsh</span>
+    </div>
+    <div class="terminal-body">
+      <div class="line"><span class="prompt">guest@web</span><span class="cmd"> ~ % whoami</span></div>
+      <div class="out">
+        <div class="name">Natan Meirviano Salean<span class="cursor"></span></div>
+        <div class="role">PNS Kemenhan · Creative Developer (hobi)</div>
+        <p class="bio">
+          PNS di Kementerian Pertahanan, bertugas di satuan Jasdam V/Brawijaya.
+          Di luar tugas, suka utak-atik web development dan eksplorasi desain
+          sebagai hobi kreatif — penggemar sepak bola sejak kecil.
+        </p>
+        <div class="meta-row">
+          <span class="chip">📍 <b>Indonesia</b></span>
+          <span class="chip">🎖️ <b>PNS</b> — Kementerian Pertahanan</span>
+          <span class="chip">🏢 <b>Satuan:</b> Jasdam V/Brawijaya</span>
+          <span class="chip">⚽ <b>Hobi:</b> Sepak bola</span>
         </div>
+      </div>
+      <div class="line"><span class="prompt">guest@web</span><span class="cmd"> ~ % </span></div>
+    </div>
+  </div>
 
-        <div class="content">
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">01</span>
+      <h2>Connect</h2>
+    </div>
+    <div class="social-grid">
 
-            <div class="grid">
+      <a class="social-card" href="https://github.com/username" target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.86 3.15 8.97 7.52 10.43.55.1.75-.24.75-.53 0-.26-.01-1.13-.01-2.05-3.06.56-3.85-.74-4.1-1.42-.14-.35-.74-1.42-1.27-1.71-.43-.23-1.05-.8-.02-.82.97-.02 1.66.89 1.89 1.26 1.1 1.86 2.87 1.34 3.57 1.02.11-.79.45-1.34.82-1.65-2.86-.32-5.86-1.43-5.86-6.34 0-1.4.5-2.55 1.31-3.45-.13-.32-.57-1.63.13-3.4 0 0 1.07-.34 3.5 1.31a12 12 0 0 1 6.38 0c2.43-1.65 3.5-1.31 3.5-1.31.7 1.77.26 3.08.13 3.4.81.9 1.31 2.04 1.31 3.45 0 4.92-3.01 6.02-5.88 6.34.46.4.86 1.18.86 2.38 0 1.72-.02 3.1-.02 3.53 0 .29.2.64.75.53C19.86 20.49 23 16.38 23 11.52 23 5.24 18.27.5 12 .5Z"/></svg>
+        </span>
+        <span class="social-text">
+          <span class="label">GitHub</span><br>
+          <span class="handle">github.com/username</span>
+        </span>
+        <span class="social-arrow">↗</span>
+      </a>
 
-                <div class="card">
-                    <h3>👤 Tentang Saya</h3>
+      <a class="social-card" href="https://linkedin.com/in/username" target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        </span>
+        <span class="social-text">
+          <span class="label">LinkedIn</span><br>
+          <span class="handle">linkedin.com/in/username</span>
+        </span>
+        <span class="social-arrow">↗</span>
+      </a>
 
-                    <div class="info-item">
-                        <strong>Nama:</strong> Nama Lengkap Anda
-                    </div>
+      <a class="social-card" href="https://instagram.com/im.natannn" target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.06 1.97.24 2.43.42a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.18.46.36 1.26.42 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.06 1.17-.24 1.97-.42 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.18-1.26.36-2.43.42-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.06-1.97-.24-2.43-.42a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.18-.46-.36-1.26-.42-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.06-1.17.24-1.97.42-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.61 1.8c.46-.18 1.26-.36 2.43-.42C9.31 1.32 9.69 1.31 12 1.31Zm0 1.98c-3.15 0-3.5.01-4.74.07-.96.04-1.48.2-1.83.34-.46.18-.79.4-1.13.74-.34.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.04.96.2 1.48.34 1.83.18.46.4.79.74 1.13.34.34.67.56 1.13.74.35.14.87.3 1.83.34 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.4 1.13-.74.34-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.04-.96-.2-1.48-.34-1.83a3 3 0 0 0-.74-1.13 3 3 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.24-.06-1.59-.07-4.74-.07Zm0 3.6a5.22 5.22 0 1 1 0 10.44 5.22 5.22 0 0 1 0-10.44Zm0 1.98a3.24 3.24 0 1 0 0 6.48 3.24 3.24 0 0 0 0-6.48Zm5.88-2.4a1.22 1.22 0 1 1-2.44 0 1.22 1.22 0 0 1 2.44 0Z"/></svg>
+        </span>
+        <span class="social-text">
+          <span class="label">Instagram</span><br>
+          <span class="handle">@im.natannn</span>
+        </span>
+        <span class="social-arrow">↗</span>
+      </a>
 
-                    <div class="info-item">
-                        <strong>Lokasi:</strong> Surabaya, Indonesia
-                    </div>
-
-                    <div class="info-item">
-                        <strong>Email:</strong> email@anda.com
-                    </div>
-
-                    <div class="info-item">
-                        <strong>Pekerjaan:</strong> Full Stack Developer
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>🚀 Keahlian</h3>
-
-                    <div class="skills">
-                        <span class="skill">HTML</span>
-                        <span class="skill">CSS</span>
-                        <span class="skill">JavaScript</span>
-                        <span class="skill">React</span>
-                        <span class="skill">Node.js</span>
-                        <span class="skill">UI/UX</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>📱 Media Sosial</h3>
-
-                    <div class="socials">
-                        <a href="#">Instagram</a>
-                        <a href="#">LinkedIn</a>
-                        <a href="#">GitHub</a>
-                        <a href="#">TikTok</a>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>🎯 Hobi & Minat</h3>
-
-                    <p>
-                        Teknologi, pengembangan web, desain UI/UX,
-                        fotografi, kecerdasan buatan, dan eksplorasi
-                        tren digital terbaru.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="footer">
-            © 2026 • Dibuat dengan ❤️ oleh Nama Anda
-        </div>
+      <a class="social-card" href="mailto:nama@email.com">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5C2 4.4 2.9 3.5 4 3.5h16c1.1 0 2 .9 2 2v13c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-13Zm2.2.3 7.4 5.92a1 1 0 0 0 1.25 0l7.4-5.92H4.2Zm-.2 1.7v10.5c0 .03.02.05.05.05H19.95c.03 0 .05-.02.05-.05V7.5l-7.13 5.7a2 2 0 0 1-2.5 0L4 7.5Z"/></svg>
+        </span>
+        <span class="social-text">
+          <span class="label">Email</span><br>
+          <span class="handle">nama@email.com</span>
+        </span>
+        <span class="social-arrow">↗</span>
+      </a>
 
     </div>
-</div>
+  </div>
 
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">02</span>
+      <h2>Stack & Tools</h2>
+    </div>
+    <div class="stack">
+      <span>JavaScript</span>
+      <span>React</span>
+      <span>Node.js</span>
+      <span>Tailwind CSS</span>
+      <span>Figma</span>
+      <span>Git</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 Natan Meirviano Salean</span>
+    <span>built with HTML, CSS &amp; rasa kopi ☕</span>
+  </footer>
+
+</div>
 </body>
 </html>
